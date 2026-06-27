@@ -1,29 +1,15 @@
-import mongoose from "mongoose";
+import express from "express";
+import route from "./routes/studentRoute.js";
+import connectToDb from "./config/db.js";
 
-const connectToDb = async ()=>{
-    try {
-        await mongoose.connect("mongodb://localhost:27017/StudentDb");
-        console.log("SuccessFully Connected To DataBase....");
-        
-    } catch (error) {
-        console.log("Error while connecting to database",error);
-    }
-}
+const app = express();
+
+app.use(express.json());
+
 connectToDb();
 
-const studentSchema = new mongoose.Schema({
-    name : String,
-    age : Number,
-    email : String,
-    city : String,
-    isActive : Boolean
-});
+app.use("/api",route);
 
-const studentModel = new mongoose.model('students',studentSchema);
-
-const getStuddents = async ()=>{
-    const students = await studentModel.find({});
-    console.log(students);
-}
-
-getStuddents();
+app.listen(80,()=>{
+    console.log("Server is running on port:80");
+})
